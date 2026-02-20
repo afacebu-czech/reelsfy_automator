@@ -1,9 +1,9 @@
 import sys
 import numpy as np
-from pytube import YouTube
+from pytubefix import YouTube
 import cv2
 import subprocess
-import openai
+from ollama import chat
 import json
 from datetime import datetime
 import os
@@ -14,7 +14,7 @@ import argparse
 
 from dotenv import load_dotenv
 load_dotenv()
-openai.api_key = os.getenv('OPENAI_API_KEY')
+# openai.api_key = os.getenv('OPENAI_API_KEY')
 
 # Download video
 def download_video(url, filename):
@@ -195,8 +195,8 @@ def generate_viral(transcript): # Inspiredby https://github.com/NisaarAgharia/AI
         {"role": "user", "content": prompt}
     ]
 
-    response = openai.ChatCompletion.create(
-        model="gpt-3.5-turbo-16k",
+    response = chat(
+        model="qwen3:8b",
         messages=messages,
         max_tokens=512,
         n=1,

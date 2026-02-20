@@ -1,6 +1,6 @@
 pytube
 opencv-python
-openai
+google-genai
 # git+https://github.com/m1guelpf/auto-subtitle.git
 python-dotenv
 opencv-contrib-python
